@@ -10,20 +10,54 @@
   outside the alphabet, or a missing transition, rejects: never an error.
   ```
   [dfa input]
-  (error "TODO: accepts?"))
+  (var state (get dfa :start))
+  (var valid true)
+
+  (each byte input
+    (unless (get dfa :alphabet byte)
+      (set valid false))
+
+    (when valid
+      (var next-state
+        (get (get (get dfa :transitions) state) byte))
+
+      (unless next-state
+        (set valid false))
+
+      (when next-state
+        (set state next-state))))
+
+  (if (and valid (get (get dfa :accepting) state))
+    true
+    false))
 
 (defn complete?
-  "True when `dfa` has a transition for every state and every symbol of its alphabet."
+  "True when every state has a transition for every symbol."
   [dfa]
-  (error "TODO: complete?"))
+  (var result true)
+  (each state (get dfa :states)
+    (each symbol (get dfa :alphabet)
+      (unless (get (get (get dfa :transitions) state) symbol)
+        (set result false))))
+  result)
 
 (defn state-count
   "The number of states of `dfa`."
   [dfa]
-  (error "TODO: state-count"))
+  (length (get dfa :states)))
 
 # Even number of `a`s, over {a, b}. Minimal and complete.
-(def even-as nil) # TODO
+(def even-as
+  {:states [:q0 :q1]
+   :alphabet {97 true
+              98 true}
+   :start :q0
+   :accepting {:q0 true}
+   :transitions
+   {:q0 {97 :q1
+         98 :q0}
+    :q1 {97 :q0
+         98 :q1}}}) # TODO
 
 # Binary numbers divisible by 3, over {0, 1}. Minimal and complete.
 (def div-by-3 nil) # TODO
