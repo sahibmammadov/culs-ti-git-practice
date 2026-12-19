@@ -4,11 +4,13 @@
 (print (dfa/state-count dfa/even-as))
 (print (dfa/complete? dfa/even-as))
 #evemn-as test
+(print "even as test")
 (print (dfa/accepts? dfa/even-as "b"))
 (print (dfa/accepts? dfa/even-as "bb"))
 (print (dfa/accepts? dfa/even-as "aba"))
 (print (dfa/accepts? dfa/even-as "abaa"))
 #exactly-ab
+(print "exactly ab test")
 (print (dfa/accepts? dfa/exactly-ab "ab"))
 (print (dfa/accepts? dfa/exactly-ab ""))
 (print (dfa/accepts? dfa/exactly-ab "a"))
@@ -17,3 +19,13 @@
 (print "exactly ab func")
 (print (dfa/complete? dfa/exactly-ab))
 (print (dfa/state-count dfa/exactly-ab))
+
+(print "exactly ab test")
+(print (dfa/accepts? dfa/ends-with-ab "ab"))    
+(print (dfa/accepts? dfa/ends-with-ab "aab"))   
+(print (dfa/accepts? dfa/ends-with-ab "bab"))   
+(print (dfa/accepts? dfa/ends-with-ab ""))        
+(print (dfa/accepts? dfa/ends-with-ab "abb"))   
+(print "exactly ab test")
+(print (dfa/complete? dfa/ends-with-ab))        
+(print (dfa/state-count dfa/ends-with-ab))      

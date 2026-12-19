@@ -36,7 +36,7 @@
   [dfa]
   (var result true)
   (each state (get dfa :states)
-    (each symbol (get dfa :alphabet)
+    (eachk symbol (get dfa :alphabet)
       (unless (get (get (get dfa :transitions) state) symbol)
         (set result false))))
   result)
@@ -63,7 +63,19 @@
 (def div-by-3 nil) # TODO
 
 # Words that end with `ab`, over {a, b}. Minimal and complete.
-(def ends-with-ab nil) # TODO
+(def ends-with-ab
+  {:states [:q0 :q1 :q2]
+   :alphabet {97 true
+              98 true}
+   :start :q0
+   :accepting {:q2 true}
+   :transitions
+   {:q0 {97 :q1
+         98 :q0}
+    :q1 {97 :q1
+         98 :q2}
+    :q2 {97 :q1
+         98 :q0}}}) # TODO
 
 # Exactly the word `ab`, over {a, b}, with no dead state, so incomplete.
 (def exactly-ab
