@@ -1,14 +1,14 @@
 (import ./dfa :as dfa)
-#state count and complete test
+#evemn-as
 (print "even as func")
 (print (dfa/state-count dfa/even-as))
 (print (dfa/complete? dfa/even-as))
-#evemn-as test
 (print "even as test")
 (print (dfa/accepts? dfa/even-as "b"))
 (print (dfa/accepts? dfa/even-as "bb"))
 (print (dfa/accepts? dfa/even-as "aba"))
 (print (dfa/accepts? dfa/even-as "abaa"))
+
 #exactly-ab
 (print "exactly ab test")
 (print (dfa/accepts? dfa/exactly-ab "ab"))
@@ -20,12 +20,24 @@
 (print (dfa/complete? dfa/exactly-ab))
 (print (dfa/state-count dfa/exactly-ab))
 
-(print "exactly ab test")
+#ends-with-ab
+(print "ends-with-ab ab test")
 (print (dfa/accepts? dfa/ends-with-ab "ab"))    
 (print (dfa/accepts? dfa/ends-with-ab "aab"))   
 (print (dfa/accepts? dfa/ends-with-ab "bab"))   
 (print (dfa/accepts? dfa/ends-with-ab ""))        
 (print (dfa/accepts? dfa/ends-with-ab "abb"))   
-(print "exactly ab test")
+(print "ends-with-ab test")
 (print (dfa/complete? dfa/ends-with-ab))        
-(print (dfa/state-count dfa/ends-with-ab))      
+(print (dfa/state-count dfa/ends-with-ab)) 
+
+#div-by-3
+(print "div-by-3  test")
+(print (dfa/accepts? dfa/div-by-3 "0"))
+(print (dfa/accepts? dfa/div-by-3 "11"))   
+(print (dfa/accepts? dfa/div-by-3 "110"))
+(print (dfa/accepts? dfa/div-by-3 "1001"))
+(print (dfa/accepts? dfa/div-by-3 "101"))
+(print "div-by-3  func")
+(print (dfa/complete? dfa/div-by-3))
+(print (dfa/state-count dfa/div-by-3))

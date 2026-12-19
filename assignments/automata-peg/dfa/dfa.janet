@@ -60,7 +60,19 @@
          98 :q1}}}) # TODO
 
 # Binary numbers divisible by 3, over {0, 1}. Minimal and complete.
-(def div-by-3 nil) # TODO
+(def div-by-3
+  {:states [:q0 :q1 :q2]
+   :alphabet {48 true
+              49 true}
+   :start :q0
+   :accepting {:q0 true}
+   :transitions
+   {:q0 {48 :q0
+         49 :q1}
+    :q1 {48 :q2
+         49 :q0}
+    :q2 {48 :q1
+         49 :q2}}}) # TODO
 
 # Words that end with `ab`, over {a, b}. Minimal and complete.
 (def ends-with-ab
