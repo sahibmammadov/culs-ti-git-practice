@@ -66,4 +66,13 @@
 (def ends-with-ab nil) # TODO
 
 # Exactly the word `ab`, over {a, b}, with no dead state, so incomplete.
-(def exactly-ab nil) # TODO
+(def exactly-ab
+  {:states [:q0 :q1 :q2]
+   :alphabet {97 true
+              98 true}
+   :start :q0
+   :accepting {:q2 true}
+   :transitions
+   {:q0 {97 :q1}
+    :q1 {98 :q2}
+    :q2 {}}}) # TODO
