@@ -7,3 +7,9 @@
 (print (nfa-accepts? third-from-end-a "baa"))
 (print (nfa-accepts? third-from-end-a "baba"))
 (print (nfa-accepts? third-from-end-a ""))
+
+(print "ends-with-ab-nfa")
+(print (nfa-accepts? ends-with-ab-nfa "ab"))
+(print (nfa-accepts? ends-with-ab-nfa "aab"))
+(print (nfa-accepts? ends-with-ab-nfa "aba"))
+(print (nfa-accepts? ends-with-ab-nfa "aa"))

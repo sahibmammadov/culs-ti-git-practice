@@ -118,7 +118,17 @@
     :q3 {}}}) # TODO
 
 # Words that end with `ab`, over {a, b}. The 3-state NFA from the spec.
-(def ends-with-ab-nfa nil) # TODO
+(def ends-with-ab-nfa
+  {:states [:q0 :q1 :q2]
+   :alphabet {97 true
+              98 true}
+   :start :q0
+   :accepting {:q2 true}
+   :transitions
+   {:q0 {97 [:q0 :q1]
+         98 [:q0]}
+    :q1 {98 [:q2]}
+    :q2 {}}}) # TODO
 
 # Bonus: ε-NFAs for a*b* and for a+ | b+, over {a, b}.
 (def a-star-b-star nil) # TODO (bonus)
