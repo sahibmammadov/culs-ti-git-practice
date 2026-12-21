@@ -45,7 +45,60 @@
   each subset of NFA states reachable from the start, and no others.
   ```
   [nfa]
-  (error "TODO: nfa->dfa"))
+  (var start (tuple (get nfa :start)))
+
+  (var states @[start])
+  (var known-states @{})
+  (put known-states start true)
+
+  (var transitions @{})
+  (var accepting @{})
+
+  (var i 0)
+
+  (while (< i (length states))
+
+    (var current (get states i))
+    (var current-transitions @{})
+
+    (each state current
+      (when (get (get nfa :accepting) state)
+        (put accepting current true)))
+
+    (eachk byte (get nfa :alphabet)
+
+      (var next-states @{})
+
+      (each state current
+        (var destinations
+          (get (get (get nfa :transitions) state) byte []))
+
+        (each destination destinations
+          (put next-states destination true)))
+
+      (var members @[])
+
+      (each state (get nfa :states)
+        (when (get next-states state)
+          (array/push members state)))
+
+      (var next-subset (tuple ;members))
+
+      (put current-transitions byte next-subset)
+
+      (unless (get known-states next-subset)
+        (put known-states next-subset true)
+        (array/push states next-subset)))
+
+    (put transitions current current-transitions)
+
+    (set i (+ i 1)))
+
+  {:states states
+   :alphabet (get nfa :alphabet)
+   :start start
+   :accepting accepting
+   :transitions transitions})
 
 # Words whose third symbol from the end is `a`, over {a, b}. The 4-state
 # NFA from the spec: q0 loops on a and b, guesses the `a`, counts two more.
