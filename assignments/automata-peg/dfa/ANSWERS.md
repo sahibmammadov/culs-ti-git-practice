@@ -18,4 +18,4 @@ Answer in a few sentences each, in your own words.
 
    Answer: div-by-3 needs three states because it must remember three possible remainders: 0, 1 and 2
 
-Sources and help used (if any): I used ChatGPT to learn Janet because I had never worked with this programming language before, and I used the course materials to understand the assignment
+Sources and help used (if any): I used ChatGPT to learn Janet because I had never worked with this programming language before, and I used the course and lab materials to understand the assignment

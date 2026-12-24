@@ -22,4 +22,4 @@ Answer in a few sentences each, in your own words.
 
    Answer:
 
-Sources and help used (if any):
+Sources and help used (if any): Used the course lab materials and Janet documentation for reference. ChatGPT was used for help understanding NFA concepts, subset construction, and debugging the implementation.
